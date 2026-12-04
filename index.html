@@ -5,6 +5,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eduardo Tapia – Sociologist</title>
+  <meta name="description" content="Eduardo Tapia, Associate Professor of Sociology at the Institute for Analytical Sociology, Linköping University. Research on migration, segregation and inequality." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Eduardo Tapia – Associate Professor of Sociology" />
+  <meta property="og:description" content="Research on migration, school and residential segregation, and inequality. Institute for Analytical Sociology, Linköping University." />
+  <meta property="og:image" content="https://eduta147.github.io/eduardo_tapia_photo.jpeg" />
+  <meta property="og:url" content="https://eduta147.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet" />
@@ -24,6 +30,7 @@
       --sans:  'DM Sans', system-ui, sans-serif;
     }
 
+    #about p a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
     html { scroll-behavior: smooth; }
 
     body {
@@ -48,14 +55,17 @@
       display: flex;
       gap: 0;
       list-style: none;
-      max-width: 860px;
+      max-width: 960px;
       margin: 0 auto;
+      justify-content: center;
       overflow-x: auto;
+      scrollbar-width: none;
     }
+    nav ul::-webkit-scrollbar { display: none; }
     nav a {
       display: block;
-      padding: 0.9rem 1.1rem;
-      font-size: 13px;
+      padding: 0.9rem 0.8rem;
+      font-size: 12.5px;
       font-weight: 500;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -86,7 +96,7 @@
     }
     .hero-name {
       font-family: var(--serif);
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
       font-weight: 500;
       line-height: 1.1;
       color: var(--ink);
@@ -312,9 +322,18 @@
     }
     footer a { color: var(--ink-light); text-decoration: underline; }
 
+    html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+    .hero-photo {
+      width: 170px; height: 170px; border-radius: 50%;
+      object-fit: cover; border: 4px solid var(--border);
+      box-shadow: 0 6px 20px rgba(30,40,60,0.12);
+    }
+
     /* ── RESPONSIVE ──────────────────────────── */
     @media (max-width: 600px) {
-      header { grid-template-columns: 1fr; }
+      header { grid-template-columns: 1fr; padding-top: 3rem; }
+      .hero-photo { width: 120px; height: 120px; order: -1; }
+      nav ul { justify-content: flex-start; }
       .monogram { width: 70px; height: 70px; font-size: 1.6rem; }
       nav a { padding: 0.8rem 0.75rem; font-size: 12px; }
     }
@@ -341,7 +360,7 @@
 <header>
   <div>
     <p class="hero-name-label">Eduardo Tapia, PhD</p>
-    <h1 class="hero-name">Associate<br>Professor<br>of Sociology</h1>
+    <h1 class="hero-name">Associate Professor<br>of Sociology</h1>
     <p class="hero-title">Institute for Analytical Sociology · Linköping University</p>
     <div class="hero-links">
       <a class="pill accent" href="https://orcid.org/0000-0001-9971-4932" target="_blank">
@@ -356,7 +375,7 @@
       </a>
     </div>
   </div>
-  <div class="monogram">ET</div>
+  <img class="hero-photo" src="eduardo_tapia_photo.jpeg" alt="Eduardo Tapia" />
 </header>
 
 <hr class="rule" />
@@ -372,6 +391,9 @@
     </p>
     <p>
       My work is oriented toward the evaluation of public policies in education and urban planning. I combine sociological theory with advanced quantitative methods, large-scale administrative data, computational techniques, and agent-based simulation models. This approach enables me to identify unintended consequences of institutional rules and to evaluate policy-relevant alternative scenarios.
+    </p>
+    <p>
+      I am currently leading two new projects starting in 2027: <a href="https://liu.se/en/research/cities-in-motion" target="_blank"><em>Cities in Motion</em></a>, funded by <strong>Riksbankens Jubileumsfond</strong>, which studies how internal migration between Swedish cities shapes ethnic residential segregation; and <a href="https://www.vr.se/english/swecris.html#/project/2026-06872_VR" target="_blank"><em>Speaking Without Naming</em></a>, funded by the <strong>Swedish Research Council</strong>, which examines how seemingly neutral words and images in Swedish news can work as ethnic codes.
     </p>
     <p>
       I have published in leading international journals including <em>Demography</em>, <em>Population, Space and Place</em>, <em>Journal of Education Policy</em>, <em>Journal of Urban Affairs</em>, and the <em>British Journal of Sociology of Education</em>. I have led competitive projects funded by the <strong>Swedish Research Council</strong> and participated centrally in international projects on segregation, integration, and territorial inequality.
@@ -605,6 +627,15 @@ Neighborhood Change</p>
   <section id="dissemination">
     <p class="section-label">Research in the media</p>
     <h2>Dissemination</h2>
+
+    <a href="https://liu.se/en/news-item/migration-and-racism-in-politics-media-and-history" target="_blank" style="display:flex; gap:0; text-decoration:none; background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:1rem; transition: border-color .2s;">
+      <img src="https://static.liu.se/mf/15583598_n_0_560_38_353_559_373_640_kshyns6c.webp" alt="Migration and racism in politics, media and history" style="width:200px; min-width:200px; object-fit:cover; display:block;" />
+      <div style="padding:1.25rem 1.5rem; display:flex; flex-direction:column; justify-content:center;">
+        <span style="font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-light); margin-bottom:0.5rem;">Linköping University · December 2026</span>
+        <p class="project-title" style="margin:0 0 0.5rem;">Migration and racism in politics, media and history</p>
+        <p class="project-desc" style="margin:0;">LiU news on five new Swedish Research Council projects, including my project on metonymy and racial-ethnic coding in Swedish news discourse.</p>
+      </div>
+    </a>
 
     <a href="https://liu.se/en/news-item/school-closures-inefficient-in-combatting-segregation-simulation-shows" target="_blank" style="display:flex; gap:0; text-decoration:none; background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:1rem; transition: border-color .2s;">
       <img src="https://liu.se/dfsmedia/dd35e243dfb7406993c1815aaf88a675/70257-50065" alt="School closures research" style="width:200px; min-width:200px; object-fit:cover; display:block;" />
