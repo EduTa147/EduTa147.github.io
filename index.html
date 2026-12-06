@@ -324,6 +324,24 @@
     }
     footer a { color: var(--ink-light); text-decoration: underline; }
 
+    /* ── LANGUAGE SWITCH ───────────────────────── */
+    .lang-switch {
+      position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%);
+      display: flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-switch button {
+      font: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+      padding: 0.3rem 0.7rem; border: 0; background: transparent; color: var(--ink-light); cursor: pointer;
+    }
+    .lang-switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+    .lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    @media (max-width: 1100px) {
+      nav ul { justify-content: flex-start; padding-right: 6rem; }
+      nav ul li a { padding: 0.9rem 0.5rem; font-size: 12px; letter-spacing: 0.02em; }
+      .lang-switch { right: 0.6rem; box-shadow: -10px 0 10px -2px var(--bg, #f7f6f2); }
+    }
+
     .hero-wrap { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
     .hero-wrap header { position: relative; z-index: 1; }
     .hero-wrap {
@@ -353,16 +371,20 @@
 <!-- ── NAV ─────────────────────────────────────── -->
 <nav>
   <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#news">News</a></li>
-    <li><a href="#bio">Bio</a></li>
-    <li><a href="#publications">Publications</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#teaching">Teaching</a></li>
-    <li><a href="#service">Service</a></li>
-    <li><a href="#dissemination">Dissemination</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#about" data-es="Sobre mí">About</a></li>
+    <li><a href="#news" data-es="Novedades">News</a></li>
+    <li><a href="#bio" data-es="Biografía">Bio</a></li>
+    <li><a href="#publications" data-es="Publicaciones">Publications</a></li>
+    <li><a href="#projects" data-es="Proyectos">Projects</a></li>
+    <li><a href="#teaching" data-es="Docencia">Teaching</a></li>
+    <li><a href="#service" data-es="Servicio">Service</a></li>
+    <li><a href="#dissemination" data-es="Divulgación">Dissemination</a></li>
+    <li><a href="#contact" data-es="Contacto">Contact</a></li>
   </ul>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="es" aria-pressed="false">ES</button>
+  </div>
 </nav>
 
 <!-- ── HERO ────────────────────────────────────── -->
@@ -370,18 +392,18 @@
 <header>
   <div>
     <p class="hero-name-label">Eduardo Tapia, PhD</p>
-    <h1 class="hero-name">Associate Professor<br>of Sociology</h1>
-    <p class="hero-title">Institute for Analytical Sociology · Linköping University</p>
+    <h1 class="hero-name" data-es="Profesor asociado&lt;br&gt;de Sociología">Associate Professor<br>of Sociology</h1>
+    <p class="hero-title" data-es="Instituto de Sociología Analítica · Universidad de Linköping">Institute for Analytical Sociology · Linköping University</p>
     <div class="hero-links">
       <a class="pill accent" href="https://orcid.org/0000-0001-9971-4932" target="_blank">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zM7.5 18H5.5V9.5h2V18zm-1-9.6a1.15 1.15 0 1 1 0-2.3 1.15 1.15 0 0 1 0 2.3zm12 9.6h-2v-4.3c0-1.03-.37-1.73-1.3-1.73-.7 0-1.12.47-1.3.93-.07.17-.08.4-.08.63V18h-2s.02-8.5 0-9.5h2V9.9a2 2 0 0 1 1.8-1c1.32 0 2.3.86 2.3 2.72V18z"/></svg>
         ORCID
       </a>
-      <a class="pill" href="https://liu.se/en/employee/eduta37" target="_blank">Linköping Profile</a>
+      <a class="pill" href="https://liu.se/en/employee/eduta37" target="_blank" data-es="Perfil en Linköping">Linköping Profile</a>
       <a class="pill" href="https://scholar.google.com/citations?user=daQH5jgAAAAJ&amp;hl=en" target="_blank">Google Scholar</a>
       <a class="btn-cv" href="CV_Eduardo_Tapia.pdf" download>
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download CV
+        <span data-es="Descargar CV">Download CV</span>
       </a>
     </div>
   </div>
@@ -394,22 +416,22 @@
 
   <!-- ── ABOUT ──────────────────────────────────── -->
   <section id="about">
-    <p class="section-label">Research profile</p>
-    <h2>Migration, Segregation &amp; Inequality</h2>
-    <p>
+    <p class="section-label" data-es="Perfil de investigación">Research profile</p>
+    <h2 data-es="Migración, segregación y desigualdad">Migration, Segregation &amp; Inequality</h2>
+    <p data-es="Soy profesor asociado en el &lt;strong&gt;Institute for Analytical Sociology (IAS)&lt;/strong&gt;, Universidad de Linköping, Suecia. Mi investigación se centra en la migración, la integración social y la desigualdad, con especial atención a los procesos de segregación escolar y residencial.">
       I am an Associate Professor at the <strong>Institute for Analytical Sociology (IAS)</strong>, Linköping University, Sweden. My research focuses on migration, social integration and inequality — with particular attention to school and residential segregation processes.
     </p>
-    <p>
+    <p data-es="Mi trabajo se orienta a la evaluación de políticas públicas en educación y planificación urbana. Combino teoría sociológica con métodos cuantitativos avanzados, datos administrativos a gran escala, técnicas computacionales y modelos de simulación basados en agentes. Este enfoque permite identificar consecuencias no deseadas de las reglas institucionales y evaluar escenarios alternativos relevantes para las políticas públicas.">
       My work is oriented toward the evaluation of public policies in education and urban planning. I combine sociological theory with advanced quantitative methods, large-scale administrative data, computational techniques, and agent-based simulation models. This approach enables me to identify unintended consequences of institutional rules and to evaluate policy-relevant alternative scenarios.
     </p>
-    <p>
+    <p data-es="Actualmente dirijo dos nuevos proyectos que comienzan en 2027: &lt;a href=&quot;https://liu.se/en/research/cities-in-motion&quot; target=&quot;_blank&quot;&gt;&lt;em&gt;Cities in Motion&lt;/em&gt;&lt;/a&gt;, financiado por &lt;strong&gt;Riksbankens Jubileumsfond&lt;/strong&gt;, que estudia cómo la migración interna entre ciudades suecas moldea la segregación residencial étnica; y &lt;a href=&quot;https://www.vr.se/english/swecris.html#/project/2026-06872_VR&quot; target=&quot;_blank&quot;&gt;&lt;em&gt;Speaking Without Naming&lt;/em&gt;&lt;/a&gt;, financiado por el &lt;strong&gt;Consejo Sueco de Investigación&lt;/strong&gt;, que examina cómo palabras e imágenes aparentemente neutrales en las noticias suecas pueden funcionar como códigos étnicos.">
       I am currently leading two new projects starting in 2027: <a href="https://liu.se/en/research/cities-in-motion" target="_blank"><em>Cities in Motion</em></a>, funded by <strong>Riksbankens Jubileumsfond</strong>, which studies how internal migration between Swedish cities shapes ethnic residential segregation; and <a href="https://www.vr.se/english/swecris.html#/project/2026-06872_VR" target="_blank"><em>Speaking Without Naming</em></a>, funded by the <strong>Swedish Research Council</strong>, which examines how seemingly neutral words and images in Swedish news can work as ethnic codes.
     </p>
-    <p>
+    <p data-es="He publicado en revistas internacionales de referencia como &lt;em&gt;Demography&lt;/em&gt;, &lt;em&gt;Population, Space and Place&lt;/em&gt;, &lt;em&gt;Journal of Education Policy&lt;/em&gt;, &lt;em&gt;Journal of Urban Affairs&lt;/em&gt; y &lt;em&gt;British Journal of Sociology of Education&lt;/em&gt;. He dirigido proyectos competitivos financiados por el &lt;strong&gt;Consejo Sueco de Investigación&lt;/strong&gt; y he participado de forma central en proyectos internacionales sobre segregación, integración y desigualdad territorial.">
       I have published in leading international journals including <em>Demography</em>, <em>Population, Space and Place</em>, <em>Journal of Education Policy</em>, <em>Journal of Urban Affairs</em>, and the <em>British Journal of Sociology of Education</em>. I have led competitive projects funded by the <strong>Swedish Research Council</strong> and participated centrally in international projects on segregation, integration, and territorial inequality.
     </p>
     <p style="margin-top:1.25rem;">
-      <strong>Accreditations:</strong>
+      <strong data-es="Acreditaciones:">Accreditations:</strong>
       <span style="display:inline-flex; gap:.5rem; flex-wrap:wrap; margin-top:.4rem;">
         <span class="pill">AQU Catalunya – Profesor Agregado</span>
         <span class="pill">ANECA – Profesor/a Contratado/a Doctor/a</span>
@@ -420,46 +442,46 @@
 
   <!-- ── NEWS ───────────────────────────────────────── -->
   <section id="news">
-    <p class="section-label">Latest updates</p>
-    <h2>News</h2>
+    <p class="section-label" data-es="Últimas novedades">Latest updates</p>
+    <h2 data-es="Novedades">News</h2>
 
     <a class="project-card" href="https://www.vr.se/english/swecris.html#/project/2026-06872_VR" target="_blank" style="display:block; text-decoration:none; border-left: 3px solid var(--accent);">
-      <p class="project-title">New grant: “Speaking Without Naming”</p>
-      <p class="project-meta">December 2026 · Swedish Research Council · Principal Investigator</p>
-      <p class="project-desc">I have been awarded funding from the Swedish Research Council (about SEK 5 million, starting 2027) to lead <em>Speaking Without Naming: Metonymy and Racial-Ethnic Coding in Swedish News Discourse</em>. The project studies how seemingly neutral words and images in Swedish news can work as ethnic codes, using word embedding, language and multimodal models.</p>
+      <p class="project-title" data-es="Nueva financiación: “Speaking Without Naming”">New grant: “Speaking Without Naming”</p>
+      <p class="project-meta" data-es="Diciembre de 2026 · Consejo Sueco de Investigación · Investigador principal">December 2026 · Swedish Research Council · Principal Investigator</p>
+      <p class="project-desc" data-es="Me han concedido financiación del Consejo Sueco de Investigación (unos 5 millones de SEK, a partir de 2027) para liderar &lt;em&gt;Speaking Without Naming: Metonymy and Racial-Ethnic Coding in Swedish News Discourse&lt;/em&gt;. El proyecto estudia cómo palabras e imágenes aparentemente neutrales en las noticias suecas pueden funcionar como códigos étnicos, mediante modelos de word embedding, de lenguaje y multimodales.">I have been awarded funding from the Swedish Research Council (about SEK 5 million, starting 2027) to lead <em>Speaking Without Naming: Metonymy and Racial-Ethnic Coding in Swedish News Discourse</em>. The project studies how seemingly neutral words and images in Swedish news can work as ethnic codes, using word embedding, language and multimodal models.</p>
     </a>
 
     <a class="project-card" href="https://liu.se/en/news-item/migration-and-racism-in-politics-media-and-history" target="_blank" style="display:block; text-decoration:none;">
-      <p class="project-title">In the media: “Migration and racism in politics, media and history”</p>
-      <p class="project-meta">December 2026 · Linköping University · News</p>
-      <p class="project-desc">LiU news coverage of the Swedish Research Council grants starting in 2027, including my project on metonymy and racial-ethnic coding in Swedish news discourse.</p>
+      <p class="project-title" data-es="En los medios: “Migration and racism in politics, media and history”">In the media: “Migration and racism in politics, media and history”</p>
+      <p class="project-meta" data-es="Diciembre de 2026 · Universidad de Linköping · Noticias">December 2026 · Linköping University · News</p>
+      <p class="project-desc" data-es="Cobertura de LiU sobre las ayudas del Consejo Sueco de Investigación que comienzan en 2027, incluido mi proyecto sobre metonimia y codificación racial-étnica en el discurso de las noticias suecas.">LiU news coverage of the Swedish Research Council grants starting in 2027, including my project on metonymy and racial-ethnic coding in Swedish news discourse.</p>
     </a>
 
     <a class="project-card" href="https://liu.se/en/research/cities-in-motion" target="_blank" style="display:block; text-decoration:none;">
-      <p class="project-title">New grant: “Cities in Motion”</p>
-      <p class="project-meta">October 2026 · Riksbankens Jubileumsfond · Principal Investigator</p>
-      <p class="project-desc">I have been awarded funding (SEK 3.39 million, 2027–2029) to lead <em>Cities in Motion: Internal Migration and the Dynamics of Residential Segregation</em>. Using Swedish register data (1990–2022), statistical models and agent-based simulations, the project examines how migration between Swedish cities shapes ethnic residential segregation.</p>
+      <p class="project-title" data-es="Nueva financiación: “Cities in Motion”">New grant: “Cities in Motion”</p>
+      <p class="project-meta" data-es="Octubre de 2026 · Riksbankens Jubileumsfond · Investigador principal">October 2026 · Riksbankens Jubileumsfond · Principal Investigator</p>
+      <p class="project-desc" data-es="Me han concedido financiación (3,39 millones de SEK, 2027–2029) para liderar &lt;em&gt;Cities in Motion: Internal Migration and the Dynamics of Residential Segregation&lt;/em&gt;. A partir de datos de registro suecos (1990–2022), modelos estadísticos y simulaciones basadas en agentes, el proyecto examina cómo la migración entre ciudades suecas moldea la segregación residencial étnica.">I have been awarded funding (SEK 3.39 million, 2027–2029) to lead <em>Cities in Motion: Internal Migration and the Dynamics of Residential Segregation</em>. Using Swedish register data (1990–2022), statistical models and agent-based simulations, the project examines how migration between Swedish cities shapes ethnic residential segregation.</p>
     </a>
   </section>
 
   <!-- ── BIO ───────────────────────────────────────── -->
   <section id="bio">
-    <p class="section-label">Biography</p>
-    <h2>Bio</h2>
+    <p class="section-label" data-es="Trayectoria">Biography</p>
+    <h2 data-es="Biografía">Bio</h2>
     <div style="text-align:center; margin-bottom:2rem;">
       <img src="eduardo_tapia_photo.jpeg" alt="Eduardo Tapia" style="width:180px; height:180px; border-radius:50%; object-fit:cover; border:4px solid var(--border);" />
     </div>
-    <p>Eduardo Tapia was born in Peru, where he studied Sociology at the Universidad Nacional Federico Villarreal in Lima. Drawn to the intersection of social theory and empirical research, he moved to Barcelona to pursue graduate studies at the Universitat Autònoma de Barcelona (UAB), where he completed both his Master's in Applied Sociology (2010) and his PhD in Sociology (2013). His doctoral dissertation — the first PhD thesis in Sociology in Spain to use agent-based simulation models — explored the dynamics of rumour diffusion in social networks.</p>
-    <p>After completing his doctorate, Eduardo moved to Sweden to work with Professor Peter Hedström at the Institute for Analytical Sociology (IAS), Linköping University, on new frontiers in the implementation of large-scale simulation models in the social sciences. He held a postdoctoral position from 2015 to 2018, was promoted to Senior Lecturer in 2019, and became Associate Professor in 2023, the position he currently holds.</p>
-    <p>His research focuses on the mechanisms behind ethnic school and residential segregation, combining large-scale administrative data with agent-based simulation models to evaluate the real-world consequences of public policies. He has led competitive projects funded by the Swedish Research Council and published in leading international journals including <em>Demography</em>, <em>Journal of Education Policy</em>, and the <em>British Journal of Sociology of Education</em>.</p>
+    <p data-es="Eduardo Tapia nació en Perú, donde estudió Sociología en la Universidad Nacional Federico Villarreal de Lima. Atraído por la intersección entre la teoría social y la investigación empírica, se trasladó a Barcelona para cursar estudios de posgrado en la Universitat Autònoma de Barcelona (UAB), donde completó el Máster en Sociología Aplicada (2010) y el doctorado en Sociología (2013). Su tesis doctoral, la primera tesis doctoral en Sociología en España que utilizó modelos de simulación basados en agentes, exploró la dinámica de la difusión de rumores en redes sociales.">Eduardo Tapia was born in Peru, where he studied Sociology at the Universidad Nacional Federico Villarreal in Lima. Drawn to the intersection of social theory and empirical research, he moved to Barcelona to pursue graduate studies at the Universitat Autònoma de Barcelona (UAB), where he completed both his Master's in Applied Sociology (2010) and his PhD in Sociology (2013). His doctoral dissertation — the first PhD thesis in Sociology in Spain to use agent-based simulation models — explored the dynamics of rumour diffusion in social networks.</p>
+    <p data-es="Tras doctorarse, Eduardo se trasladó a Suecia para trabajar con el profesor Peter Hedström en el Institute for Analytical Sociology (IAS) de la Universidad de Linköping, en nuevas fronteras de la implementación de modelos de simulación a gran escala en las ciencias sociales. Fue investigador posdoctoral de 2015 a 2018, Senior Lecturer en 2019 y profesor asociado desde 2023, cargo que ocupa actualmente.">After completing his doctorate, Eduardo moved to Sweden to work with Professor Peter Hedström at the Institute for Analytical Sociology (IAS), Linköping University, on new frontiers in the implementation of large-scale simulation models in the social sciences. He held a postdoctoral position from 2015 to 2018, was promoted to Senior Lecturer in 2019, and became Associate Professor in 2023, the position he currently holds.</p>
+    <p data-es="Su investigación se centra en los mecanismos de la segregación étnica escolar y residencial, combinando datos administrativos a gran escala con modelos de simulación basados en agentes para evaluar las consecuencias reales de las políticas públicas. Ha dirigido proyectos competitivos financiados por el Consejo Sueco de Investigación y ha publicado en revistas internacionales de referencia como &lt;em&gt;Demography&lt;/em&gt;, &lt;em&gt;Journal of Education Policy&lt;/em&gt; y &lt;em&gt;British Journal of Sociology of Education&lt;/em&gt;.">His research focuses on the mechanisms behind ethnic school and residential segregation, combining large-scale administrative data with agent-based simulation models to evaluate the real-world consequences of public policies. He has led competitive projects funded by the Swedish Research Council and published in leading international journals including <em>Demography</em>, <em>Journal of Education Policy</em>, and the <em>British Journal of Sociology of Education</em>.</p>
   </section>
 
   <!-- ── PUBLICATIONS ───────────────────────────── -->
   <section id="publications">
-    <p class="section-label">Research output</p>
-    <h2>Publications</h2>
+    <p class="section-label" data-es="Producción científica">Research output</p>
+    <h2 data-es="Publicaciones">Publications</h2>
 
-    <div class="pub-group-label">Journal articles — JCR / WoS</div>
+    <div class="pub-group-label" data-es="Artículos en revistas — JCR / WoS">Journal articles — JCR / WoS</div>
 
     <div class="pub">
       <span class="pub-num">1</span>
@@ -541,145 +563,145 @@
       </div>
     </div>
 
-    <div class="pub-group-label" style="margin-top:2rem;">Working papers</div>
+    <div class="pub-group-label" style="margin-top:2rem;" data-es="Documentos de trabajo">Working papers</div>
 
     <div class="wp">
       <p class="wp-title">The Symbolic Context of School Choice: Neighborhood Reputation and Ethnic School Segregation</p>
-      <p class="wp-meta">Tapia, E., Arvidsson, M., Brandén, M. &amp; Hurtado-Bodell, M. — <em>Under review</em></p>
+      <p class="wp-meta">Tapia, E., Arvidsson, M., Brandén, M. &amp; Hurtado-Bodell, M. — <em data-es="En revisión">Under review</em></p>
     </div>
 
     <div class="wp">
       <p class="wp-title">Reputational Shocks and Ethnic Residential Segregation: Evidence from Sweden's Vulnerable Areas</p>
-      <p class="wp-meta">Tapia, E., Arvidsson, M., Brandén, M. &amp; Hurtado-Bodell, M. — <em>Under review</em></p>
+      <p class="wp-meta">Tapia, E., Arvidsson, M., Brandén, M. &amp; Hurtado-Bodell, M. — <em data-es="En revisión">Under review</em></p>
     </div>
 
     <div class="wp">
       <p class="wp-title">Self-Fulfilling Geographies: Ethnic Reputation, Residential Mobility, and
 Neighborhood Change</p>
-      <p class="wp-meta">Tapia, E., Arvidsson, M. — <em>Under review</em></p>
+      <p class="wp-meta">Tapia, E., Arvidsson, M. — <em data-es="En revisión">Under review</em></p>
     </div>
 
-    <div class="pub-group-label" style="margin-top:2rem;">Doctoral thesis</div>
+    <div class="pub-group-label" style="margin-top:2rem;" data-es="Tesis doctoral">Doctoral thesis</div>
 
     <div class="wp">
-      <p class="wp-title"><a href="https://www.tdx.cat/handle/10803/129403" target="_blank" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">A Dynamic Study of Rumor Diffusion</a> (only in Spanish)</p>
-      <p class="wp-meta">Tapia, E. (2013). PhD thesis in Sociology, Universitat Autònoma de Barcelona. Supervisors: José A. Noguera and Francesc J. Miguel. <em>Available at TDX</em></p>
+      <p class="wp-title" data-es="&lt;a href=&quot;https://www.tdx.cat/handle/10803/129403&quot; target=&quot;_blank&quot; style=&quot;color:inherit; text-decoration:underline; text-underline-offset:2px;&quot;&gt;Un estudio dinámico sobre la difusión de rumores&lt;/a&gt;"><a href="https://www.tdx.cat/handle/10803/129403" target="_blank" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">A Dynamic Study of Rumor Diffusion</a> (only in Spanish)</p>
+      <p class="wp-meta" data-es="Tapia, E. (2013). Tesis doctoral en Sociología, Universitat Autònoma de Barcelona. Directores: José A. Noguera y Francesc J. Miguel. &lt;em&gt;Disponible en TDX&lt;/em&gt;">Tapia, E. (2013). PhD thesis in Sociology, Universitat Autònoma de Barcelona. Supervisors: José A. Noguera and Francesc J. Miguel. <em>Available at TDX</em></p>
     </div>
 
   </section>
 
   <!-- ── PROJECTS ────────────────────────────────── -->
   <section id="projects">
-    <p class="section-label">Funding &amp; grants</p>
-    <h2>Research Projects</h2>
+    <p class="section-label" data-es="Financiación y ayudas">Funding &amp; grants</p>
+    <h2 data-es="Proyectos de investigación">Research Projects</h2>
 
     <a class="project-card" href="https://www.vr.se/english/swecris.html#/project/2026-06872_VR" target="_blank" style="display:block; text-decoration:none; border-left: 3px solid var(--accent);">
       <p class="project-title">Speaking Without Naming: Metonymy and Racial-Ethnic Coding in Swedish News Discourse</p>
-      <p class="project-meta">Principal Investigator · Swedish Research Council · From 2027 · ~SEK 5 million</p>
-      <p class="project-desc">Examines how neutral words and images in Swedish news can act as ethnic codes, using word embedding, language and multimodal models for text and images.</p>
+      <p class="project-meta" data-es="Investigador principal · Consejo Sueco de Investigación · Desde 2027 · ~5 millones de SEK">Principal Investigator · Swedish Research Council · From 2027 · ~SEK 5 million</p>
+      <p class="project-desc" data-es="Examina cómo palabras e imágenes neutrales en las noticias suecas pueden actuar como códigos étnicos, mediante modelos de word embedding, de lenguaje y multimodales para texto e imágenes.">Examines how neutral words and images in Swedish news can act as ethnic codes, using word embedding, language and multimodal models for text and images.</p>
     </a>
 
     <a class="project-card" href="https://liu.se/en/research/cities-in-motion" target="_blank" style="display:block; text-decoration:none; border-left: 3px solid var(--accent);">
       <p class="project-title">Cities in Motion: Internal Migration and the Dynamics of Residential Segregation</p>
-      <p class="project-meta">Principal Investigator · Riksbankens Jubileumsfond · 2027–2029 · SEK 3.39 million</p>
-      <p class="project-desc">Examines how migration between Swedish cities contributes to ethnic residential segregation, combining register data (1990–2022), statistical models and empirically calibrated agent-based simulations.</p>
+      <p class="project-meta" data-es="Investigador principal · Riksbankens Jubileumsfond · 2027–2029 · 3,39 millones de SEK">Principal Investigator · Riksbankens Jubileumsfond · 2027–2029 · SEK 3.39 million</p>
+      <p class="project-desc" data-es="Examina cómo la migración entre ciudades suecas contribuye a la segregación residencial étnica, combinando datos de registro (1990–2022), modelos estadísticos y simulaciones basadas en agentes calibradas empíricamente.">Examines how migration between Swedish cities contributes to ethnic residential segregation, combining register data (1990–2022), statistical models and empirically calibrated agent-based simulations.</p>
     </a>
 
     <div class="project-card" style="border-left: 3px solid var(--accent);">
       <p class="project-title">Understanding the Dynamics of School Choice to Reduce Segregation in Education</p>
-      <p class="project-meta">Principal Investigator · Swedish Research Council · 2018–2020 · ~€300,000</p>
-      <p class="project-desc">Evaluation of institutional rules and educational policies using administrative data and simulation models, aimed at identifying effective desegregation strategies.</p>
+      <p class="project-meta" data-es="Investigador principal · Consejo Sueco de Investigación · 2018–2020 · ~300.000 €">Principal Investigator · Swedish Research Council · 2018–2020 · ~€300,000</p>
+      <p class="project-desc" data-es="Evaluación de reglas institucionales y políticas educativas mediante datos administrativos y modelos de simulación, con el fin de identificar estrategias eficaces de desegregación.">Evaluation of institutional rules and educational policies using administrative data and simulation models, aimed at identifying effective desegregation strategies.</p>
     </div>
 
     <div class="project-card">
       <p class="project-title">Neighborhood and School Segregation Across Educational Careers</p>
-      <p class="project-meta">Participant · Swedish Research Council · 2023–2029</p>
+      <p class="project-meta" data-es="Participante · Consejo Sueco de Investigación · 2023–2029">Participant · Swedish Research Council · 2023–2029</p>
     </div>
 
     <div class="project-card">
       <p class="project-title">The Role of Media in School and Neighborhood Reputation Formation</p>
-      <p class="project-meta">Participant (lead scientific role) · Swedish Research Council · 2023–2025</p>
-      <p class="project-desc">Principal authorship on empirical publications derived from the project, with central responsibility for empirical design and execution.</p>
+      <p class="project-meta" data-es="Participante (rol científico principal) · Consejo Sueco de Investigación · 2023–2025">Participant (lead scientific role) · Swedish Research Council · 2023–2025</p>
+      <p class="project-desc" data-es="Autoría principal de publicaciones empíricas derivadas del proyecto, con responsabilidad central en el diseño y la ejecución empírica.">Principal authorship on empirical publications derived from the project, with central responsibility for empirical design and execution.</p>
     </div>
 
     <div class="project-card">
       <p class="project-title">Dynamics of Public Opinion and Collective Action</p>
-      <p class="project-meta">Participant · Ministerio de Ciencia e Innovación, Spain</p>
+      <p class="project-meta" data-es="Participante · Ministerio de Ciencia e Innovación, España">Participant · Ministerio de Ciencia e Innovación, Spain</p>
     </div>
   </section>
 
   <!-- ── TEACHING ─────────────────────────────────── -->
   <section id="teaching">
-    <p class="section-label">Education</p>
-    <h2>Teaching</h2>
+    <p class="section-label" data-es="Enseñanza">Education</p>
+    <h2 data-es="Docencia">Teaching</h2>
     <div class="two-col">
       <a class="project-card" href="https://liu.se/en/education/course/771a22" target="_blank" style="display:block; text-decoration:none; margin-bottom:0;">
-        <p class="project-title">Agent-Based Modelling for the Social Sciences</p>
-        <p class="project-meta">7.5 ECTS · Master's &amp; PhD · Linköping University · Since 2015</p>
-        <p class="project-desc">Course director. Simulation models for the analysis of social dynamics and evaluation of public policies.</p>
+        <p class="project-title" data-es="Modelización basada en agentes para las ciencias sociales">Agent-Based Modelling for the Social Sciences</p>
+        <p class="project-meta" data-es="7,5 ECTS · Máster y doctorado · Universidad de Linköping · Desde 2015">7.5 ECTS · Master's &amp; PhD · Linköping University · Since 2015</p>
+        <p class="project-desc" data-es="Director del curso. Modelos de simulación para el análisis de dinámicas sociales y la evaluación de políticas públicas.">Course director. Simulation models for the analysis of social dynamics and evaluation of public policies.</p>
       </a>
       <a class="project-card" href="https://studieinfo.liu.se/en/kurs/771A35/vt-2027" target="_blank" style="display:block; text-decoration:none; margin-bottom:0;">
-        <p class="project-title">Master's Thesis Supervision</p>
-        <p class="project-meta">30 ECTS · Master's · Linköping University · Since 2025</p>
-        <p class="project-desc">Director and supervisor. Training in computational social science research methods across all stages of the research process.</p>
+        <p class="project-title" data-es="Dirección de trabajos de fin de máster">Master's Thesis Supervision</p>
+        <p class="project-meta" data-es="30 ECTS · Máster · Universidad de Linköping · Desde 2025">30 ECTS · Master's · Linköping University · Since 2025</p>
+        <p class="project-desc" data-es="Director y supervisor. Formación en métodos de investigación de la ciencia social computacional a lo largo de todas las etapas del proceso de investigación.">Director and supervisor. Training in computational social science research methods across all stages of the research process.</p>
       </a>
     </div>
-    <p style="margin-top:1.25rem; font-size:14px;">Also supervised 1 co-directed PhD thesis (defended) and more than 10 master's theses.</p>
+    <p style="margin-top:1.25rem; font-size:14px;" data-es="También he codirigido 1 tesis doctoral (defendida) y he supervisado más de 10 tesis de máster.">Also supervised 1 co-directed PhD thesis (defended) and more than 10 master's theses.</p>
   </section>
 
   <!-- ── SERVICE ──────────────────────────────────── -->
   <section id="service">
-    <p class="section-label">Academic citizenship</p>
-    <h2>Service</h2>
+    <p class="section-label" data-es="Servicio a la comunidad académica">Academic citizenship</p>
+    <h2 data-es="Servicio académico">Service</h2>
     <ul class="plain">
-      <li><strong>Editorial Board Member</strong> — <em>Papers. Revista de Sociologia</em> (Universitat Autònoma de Barcelona), 2020–present</li>
-      <li><strong>Seminar Organiser</strong> — Permanent Seminar, Institute for Analytical Sociology (IAS), Linköping University, 2020–2022</li>
-      <li><strong>Grant Reviewer</strong> — Plan Estatal de I+D+i, Ministerio de Ciencia e Innovación (Spain), 2020–2021</li>
-      <li><strong>Ad-hoc Reviewer</strong> — <em>Scandinavian Journal of Educational Research</em>, <em>Journal of Education Policy</em>, <em>Journal of Artificial Societies and Social Simulation</em>, <em>American Educational Research Journal</em></li>
-      <li><strong>Invited Speaker</strong> — International seminars and conferences on urban segregation and demographic challenges</li>
+      <li data-es="&lt;strong&gt;Miembro del consejo editorial&lt;/strong&gt; — &lt;em&gt;Papers. Revista de Sociologia&lt;/em&gt; (Universitat Autònoma de Barcelona), 2020–actualidad"><strong>Editorial Board Member</strong> — <em>Papers. Revista de Sociologia</em> (Universitat Autònoma de Barcelona), 2020–present</li>
+      <li data-es="&lt;strong&gt;Organizador de seminarios&lt;/strong&gt; — Seminario Permanente, Institute for Analytical Sociology (IAS), Universidad de Linköping, 2020–2022"><strong>Seminar Organiser</strong> — Permanent Seminar, Institute for Analytical Sociology (IAS), Linköping University, 2020–2022</li>
+      <li data-es="&lt;strong&gt;Evaluador de proyectos&lt;/strong&gt; — Plan Estatal de I+D+i, Ministerio de Ciencia e Innovación (España), 2020–2021"><strong>Grant Reviewer</strong> — Plan Estatal de I+D+i, Ministerio de Ciencia e Innovación (Spain), 2020–2021</li>
+      <li data-es="&lt;strong&gt;Revisor ad hoc&lt;/strong&gt; — &lt;em&gt;Scandinavian Journal of Educational Research&lt;/em&gt;, &lt;em&gt;Journal of Education Policy&lt;/em&gt;, &lt;em&gt;Journal of Artificial Societies and Social Simulation&lt;/em&gt;, &lt;em&gt;American Educational Research Journal&lt;/em&gt;"><strong>Ad-hoc Reviewer</strong> — <em>Scandinavian Journal of Educational Research</em>, <em>Journal of Education Policy</em>, <em>Journal of Artificial Societies and Social Simulation</em>, <em>American Educational Research Journal</em></li>
+      <li data-es="&lt;strong&gt;Ponente invitado&lt;/strong&gt; — Seminarios y congresos internacionales sobre segregación urbana y desafíos demográficos"><strong>Invited Speaker</strong> — International seminars and conferences on urban segregation and demographic challenges</li>
     </ul>
   </section>
 
   <!-- ── DISSEMINATION ────────────────────────────── -->
   <section id="dissemination">
-    <p class="section-label">Research in the media</p>
-    <h2>Dissemination</h2>
+    <p class="section-label" data-es="La investigación en los medios">Research in the media</p>
+    <h2 data-es="Divulgación">Dissemination</h2>
 
     <a href="https://liu.se/en/news-item/migration-and-racism-in-politics-media-and-history" target="_blank" style="display:flex; gap:0; text-decoration:none; background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:1rem; transition: border-color .2s;">
       <img src="https://static.liu.se/mf/15583598_n_0_560_38_353_559_373_640_kshyns6c.webp" alt="Migration and racism in politics, media and history" style="width:200px; min-width:200px; object-fit:cover; display:block;" />
       <div style="padding:1.25rem 1.5rem; display:flex; flex-direction:column; justify-content:center;">
-        <span style="font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-light); margin-bottom:0.5rem;">Linköping University · December 2026</span>
+        <span style="font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-light); margin-bottom:0.5rem;" data-es="Universidad de Linköping · diciembre de 2026">Linköping University · December 2026</span>
         <p class="project-title" style="margin:0 0 0.5rem;">Migration and racism in politics, media and history</p>
-        <p class="project-desc" style="margin:0;">LiU news on five new Swedish Research Council projects, including my project on metonymy and racial-ethnic coding in Swedish news discourse.</p>
+        <p class="project-desc" style="margin:0;" data-es="Noticia de LiU sobre cinco nuevos proyectos del Consejo Sueco de Investigación, entre ellos mi proyecto sobre metonimia y codificación racial-étnica en el discurso de las noticias suecas.">LiU news on five new Swedish Research Council projects, including my project on metonymy and racial-ethnic coding in Swedish news discourse.</p>
       </div>
     </a>
 
     <a href="https://liu.se/en/news-item/school-closures-inefficient-in-combatting-segregation-simulation-shows" target="_blank" style="display:flex; gap:0; text-decoration:none; background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:1rem; transition: border-color .2s;">
       <img src="https://liu.se/dfsmedia/dd35e243dfb7406993c1815aaf88a675/70257-50065" alt="School closures research" style="width:200px; min-width:200px; object-fit:cover; display:block;" />
       <div style="padding:1.25rem 1.5rem; display:flex; flex-direction:column; justify-content:center;">
-        <span style="font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-light); margin-bottom:0.5rem;">Linköping University · May 2023</span>
+        <span style="font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-light); margin-bottom:0.5rem;" data-es="Universidad de Linköping · mayo de 2023">Linköping University · May 2023</span>
         <p class="project-title" style="margin:0 0 0.5rem;">School closures inefficient in combatting segregation, simulation shows</p>
-        <p class="project-desc" style="margin:0;">New computer simulations show that closing schools dominated by immigrant-background students seldom reduces segregation — and can sometimes increase it.</p>
+        <p class="project-desc" style="margin:0;" data-es="Nuevas simulaciones por ordenador muestran que cerrar escuelas con predominio de alumnado de origen inmigrante rara vez reduce la segregación, y a veces puede aumentarla.">New computer simulations show that closing schools dominated by immigrant-background students seldom reduces segregation — and can sometimes increase it.</p>
       </div>
     </a>
 
     <a href="https://liu.se/en/news-item/skolors-intagning-segregerar-elever" target="_blank" style="display:flex; gap:0; text-decoration:none; background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:1rem; transition: border-color .2s;">
       <img src="https://liu.se/dfsmedia/dd35e243dfb7406993c1815aaf88a675/67733-50065" alt="Schools intake research" style="width:200px; min-width:200px; object-fit:cover; display:block;" />
       <div style="padding:1.25rem 1.5rem; display:flex; flex-direction:column; justify-content:center;">
-        <span style="font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-light); margin-bottom:0.5rem;">Linköping University · January 2023</span>
+        <span style="font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-light); margin-bottom:0.5rem;" data-es="Universidad de Linköping · enero de 2023">Linköping University · January 2023</span>
         <p class="project-title" style="margin:0 0 0.5rem;">Schools' intake segregates students</p>
-        <p class="project-desc" style="margin:0;">Intake rules for upper secondary schools have a clear, measurable effect on ethnic segregation — even after controlling for housing segregation and school choice.</p>
+        <p class="project-desc" style="margin:0;" data-es="Las reglas de admisión de los institutos de educación secundaria superior tienen un efecto claro y medible sobre la segregación étnica, incluso tras controlar por la segregación residencial y la elección de escuela.">Intake rules for upper secondary schools have a clear, measurable effect on ethnic segregation — even after controlling for housing segregation and school choice.</p>
       </div>
     </a>
   </section>
 
   <!-- ── CONTACT ──────────────────────────────────── -->
   <section id="contact">
-    <p class="section-label">Get in touch</p>
-    <h2>Contact</h2>
-    <p>I am based at the Institute for Analytical Sociology, Linköping University, Sweden. Feel free to reach out about research collaborations, seminars, or academic enquiries.</p>
+    <p class="section-label" data-es="Ponte en contacto">Get in touch</p>
+    <h2 data-es="Contacto">Contact</h2>
+    <p data-es="Trabajo en el Institute for Analytical Sociology de la Universidad de Linköping, Suecia. No dudes en escribirme para colaboraciones de investigación, seminarios o consultas académicas.">I am based at the Institute for Analytical Sociology, Linköping University, Sweden. Feel free to reach out about research collaborations, seminars, or academic enquiries.</p>
     <div style="margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:.75rem;">
-      <a class="pill accent" href="https://liu.se/en/employee/eduta37" target="_blank">Linköping University Profile</a>
+      <a class="pill accent" href="https://liu.se/en/employee/eduta37" target="_blank" data-es="Perfil en la Universidad de Linköping">Linköping University Profile</a>
       <a class="pill" href="https://orcid.org/0000-0001-9971-4932" target="_blank">ORCID 0000-0001-9971-4932</a>
     </div>
   </section>
@@ -691,5 +713,24 @@ Neighborhood Change</p>
   <a href="https://orcid.org/0000-0001-9971-4932" target="_blank">ORCID</a>
 </footer>
 
+<script>
+/* Language switch: elements with data-es hold the Spanish version; the English is stored on load. */
+(function () {
+  var els = [].slice.call(document.querySelectorAll('[data-es]'));
+  els.forEach(function (e) { e.setAttribute('data-en', e.innerHTML); });
+  var btns = [].slice.call(document.querySelectorAll('.lang-switch button'));
+  function set(l, save) {
+    els.forEach(function (e) { e.innerHTML = e.getAttribute(l === 'es' ? 'data-es' : 'data-en'); });
+    document.documentElement.lang = l;
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false'); });
+    if (save) { try { localStorage.setItem('lang', l); } catch (x) {} }
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-lang'), true); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (x) {}
+  if (/[?&]lang=es/.test(location.search)) saved = 'es';
+  if (saved === 'es') set('es', false);
+})();
+</script>
 </body>
 </html>
